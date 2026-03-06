@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { MatSlideToggleChange, MatSlideToggleModule } from '@angular/material/slide-toggle';
 
 type SkillCategory = 'Frontend' | 'Backend' | 'Database' | 'DevOps';
 
@@ -33,11 +35,43 @@ interface PortfolioProject {
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [],
+  imports: [MatSlideToggleModule],
   templateUrl: './landing.component.html',
   styleUrl: './landing.component.scss'
 })
-export class LandingComponent {
+export class LandingComponent implements OnInit {
+  isLightTheme = false;
+
+  constructor(
+    @Inject(DOCUMENT) private readonly document: Document,
+    @Inject(PLATFORM_ID) private readonly platformId: object
+  ) {}
+
+  ngOnInit(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
+    const savedTheme = localStorage.getItem('theme');
+    this.isLightTheme = savedTheme === 'light';
+    this.applyTheme(this.isLightTheme);
+  }
+
+  onThemeChange(event: MatSlideToggleChange): void {
+    this.isLightTheme = event.checked;
+    this.applyTheme(this.isLightTheme);
+
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.setItem('theme', this.isLightTheme ? 'light' : 'dark');
+    }
+  }
+
+  private applyTheme(isLight: boolean): void {
+    const rootElement = this.document.documentElement;
+    rootElement.classList.toggle('light-theme', isLight);
+    rootElement.classList.toggle('dark-theme', !isLight);
+  }
+
   readonly skills: Skill[] = [
     { id: 1, name: 'Angular 19', category: 'Frontend' },
     { id: 2, name: 'TypeScript', category: 'Frontend' },
@@ -45,9 +79,10 @@ export class LandingComponent {
     { id: 4, name: 'REST APIs', category: 'Backend' },
     { id: 5, name: 'Bootstrap', category: 'Frontend' },
     { id: 6, name: 'HTML5', category: 'Frontend' },
-    { id: 7, name: 'SCSS', category: 'Frontend' },
-    { id: 8, name: 'React', category: 'Frontend' },
-    { id: 9, name: 'Node.js', category: 'Backend' }
+    { id: 7, name: 'Ejs', category: 'Frontend' },
+    { id: 8, name: 'SCSS', category: 'Frontend' },
+    { id: 9, name: 'React', category: 'Frontend' },
+    { id: 10, name: 'Node.js', category: 'Backend' }
   ];
 
   readonly tools: Tool[] = [
@@ -78,8 +113,8 @@ export class LandingComponent {
   readonly keyStrengths: string[] = [
     '3+ years Frontend Developer experience',
     'Strong in Angular (17-19), TypeScript, HTML, CSS, SCSS',
-    'Experience with Node.js SSR + Angular integration',
-    'UI/UX Designer using Figma / Adobe XD',
+    'Experience with Node.js, ejs SSR + Angular integration',
+    'UI/UX Designer using Figma(With AI) / Adobe XD',
     'QA deployment with help of AWS deployments'
   ];
 
