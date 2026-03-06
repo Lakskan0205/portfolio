@@ -1,6 +1,10 @@
 <main class="portfolio container-xl py-4 py-lg-5">
   <header class="hero section-shell">
-    <nav class="navbar navbar-expand-lg p-0" [class.navbar-dark]="!isLightTheme" [class.navbar-light]="isLightTheme">
+    <nav
+      class="navbar navbar-expand-lg p-0"
+      [class.navbar-dark]="!isLightTheme"
+      [class.navbar-light]="isLightTheme"
+    >
       <a class="navbar-brand brand" href="#home">Lakshmikanth R</a>
       <button
         class="navbar-toggler"
@@ -9,31 +13,50 @@
         data-bs-target="#primaryNav"
         aria-controls="primaryNav"
         aria-expanded="false"
-        aria-label="Toggle navigation">
+        aria-label="Toggle navigation"
+      >
         <span class="navbar-toggler-icon"></span>
       </button>
       <div id="primaryNav" class="collapse navbar-collapse">
         <ul class="navbar-nav ms-auto gap-lg-3">
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="#about">About</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="#skills">Skills</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="#work-experience">Experience</a></li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="#about">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="#skills">Skills</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="#work-experience"
+              >Experience</a
+            >
+          </li>
           <!-- <li class="nav-item"><a class="nav-link nav-link-custom d-none" href="#projects">Projects</a></li> -->
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="#contact">Contact</a></li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="#contact">Contact</a>
+          </li>
         </ul>
         <mat-slide-toggle
           class="theme-toggle ms-lg-4 mt-3 mt-lg-0"
           [checked]="isLightTheme"
           (change)="onThemeChange($event)"
-          aria-label="Toggle light and dark mode"> 
+          aria-label="Toggle light and dark mode"
+        >
         </mat-slide-toggle>
       </div>
     </nav>
 
-    <section id="home" class="hero-content row g-4 align-items-center mt-1 mt-lg-3">
+    <section
+      id="home"
+      class="hero-content row g-4 align-items-center mt-1 mt-lg-3"
+    >
       <div class="hero-copy col-lg-7">
         <div class="hero-topline mb-3">
-          <p class="eyebrow hero-kicker mb-0">Frontend Developer | UI/UX Engineer</p>
-          <span class="hero-status d-none"><span class="status-dot"></span>Open for opportunities</span>
+          <p class="eyebrow hero-kicker mb-0">
+            Frontend Developer | UI/UX Engineer
+          </p>
+          <span class="hero-status d-none"
+            ><span class="status-dot"></span>Open for opportunities</span
+          >
         </div>
 
         <h1 class="display-title mb-3">
@@ -43,13 +66,19 @@
         </h1>
 
         <p class="lead mb-0">
-          I'm <strong>Lakshmikanth R</strong>, a software developer focused on frontend
-          engineering, thoughtful UX, API wirings, and reliable deployment workflows.
+          I'm <strong>Lakshmikanth R</strong>, a software developer focused on
+          frontend engineering, thoughtful UX, API wirings, and reliable
+          deployment workflows.
         </p>
 
         <div class="cta-row d-flex flex-wrap gap-2 mt-4">
           <a class="btn btn-cta" href="#contact">Let's Connect</a>
-          <a class="btn btn-outline-cta" href="/Lakshmikanth_R_Resume.pdf" target="_blank" rel="noopener noreferrer">
+          <a
+            class="btn btn-outline-cta"
+            href="/Lakshmikanth_R_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Download Resume
           </a>
         </div>
@@ -76,11 +105,16 @@
         </div>
       </div>
 
-      <div class="col-lg-5 d-flex justify-content-center justify-content-lg-end">
+      <div
+        class="col-lg-5 d-flex justify-content-center justify-content-lg-end"
+      >
         <div class="profile-stage">
           <div class="profile-wrap">
             <div class="profile-frame">
-              <img src="/Lakshmikanth.jpeg" alt="Lakshmikanth R profile photo" />
+              <img
+                src="assets/img/Lakshmikanth.jpeg"
+                alt="Lakshmikanth R profile photo"
+              />
             </div>
             <div class="mb-2 ms-2 profile-note">
               <span class="note-title d-none">Open To Work</span>
@@ -89,7 +123,9 @@
           </div>
           <div class="hero-mini-card">
             <p class="mini-label">Core Focus</p>
-            <p class="mini-text">Angular, TypeScript, SCSS, API Integrations, AWS QA Deployments</p>
+            <p class="mini-text">
+              Angular, TypeScript, SCSS, API Integrations, AWS QA Deployments
+            </p>
           </div>
         </div>
       </div>
@@ -100,12 +136,17 @@
     <div class="row g-3 g-lg-4 align-items-start">
       <div class="col-lg-6">
         <p class="eyebrow mb-2">About</p>
-        <h2 class="section-title mb-0">Turning ideas into fast, scalable, and user-friendly web applications.
-</h2>
+        <h2 class="section-title mb-0">
+          Turning ideas into fast, scalable, and user-friendly web applications.
+        </h2>
       </div>
       <div class="col-lg-6">
         <p class="mb-0 text-muted-body">
-         I specialize in building modern frontends with Angular and TypeScript, while crafting intuitive UI/UX experiences using design tools like Figma. I focus on writing clean, maintainable code, optimizing performance, and collaborating with teams to deliver reliable production-ready applications.
+          I specialize in building modern frontends with Angular and TypeScript,
+          while crafting intuitive UI/UX experiences using design tools like
+          Figma. I focus on writing clean, maintainable code, optimizing
+          performance, and collaborating with teams to deliver reliable
+          production-ready applications.
         </p>
       </div>
     </div>
@@ -169,7 +210,9 @@
             <h3 class="portfolio-title">{{ project.title }}</h3>
           </div>
           <p class="portfolio-summary">{{ project.summary }}</p>
-          <p class="portfolio-impact"><strong>Impact:</strong> {{ project.impact }}</p>
+          <p class="portfolio-impact">
+            <strong>Impact:</strong> {{ project.impact }}
+          </p>
 
           <div class="portfolio-stack">
             @for (tech of project.stack; track tech) {
@@ -178,8 +221,18 @@
           </div>
 
           <div class="portfolio-actions">
-            <a [href]="project.liveUrl" target="_blank" rel="noopener noreferrer">Live Demo</a>
-            <a [href]="project.codeUrl" target="_blank" rel="noopener noreferrer">Source</a>
+            <a
+              [href]="project.liveUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Live Demo</a
+            >
+            <a
+              [href]="project.codeUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Source</a
+            >
           </div>
         </article>
       }
@@ -188,11 +241,26 @@
 
   <section id="contact" class="section-shell contact mt-3">
     <p class="eyebrow mb-2">Contact</p>
-    <span class="section-title fs-5">Available for internships, freelance projects, and full-time opportunities.</span>
+    <span class="section-title fs-5"
+      >Available for internships, freelance projects, and full-time
+      opportunities.</span
+    >
     <div class="contact-links d-flex flex-wrap gap-3 mt-3">
-      <a href="mailto:lakshmikanthlk1211@gmail.com">lakshmikanthlk1211gmail.com</a>
-      <a href="https://github.com/Lakskanth" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://www.linkedin.com/in/lakshmikanth-r-4829801a0/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:lakshmikanthlk1211@gmail.com"
+        >lakshmikanthlk1211gmail.com</a
+      >
+      <a
+        href="https://github.com/Lakskanth"
+        target="_blank"
+        rel="noopener noreferrer"
+        >GitHub</a
+      >
+      <a
+        href="https://www.linkedin.com/in/lakshmikanth-r-4829801a0/"
+        target="_blank"
+        rel="noopener noreferrer"
+        >LinkedIn</a
+      >
     </div>
   </section>
 </main>
