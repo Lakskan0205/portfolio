@@ -1,13 +1,6 @@
+@use '../../../styles/theme-tokens' as theme;
+
 :host {
-  --bg: #07070a;
-  --panel-soft: #161c27;
-  --text: #f3f4f8;
-  --muted: #a6aab8;
-  --line: #2c3243;
-  --brand: #ff7a18;
-  --brand-2: #ffd428;
-  --accent: #44d1ff;
-  --radius: 1.1rem;
   color: var(--text);
   display: block;
 
@@ -18,17 +11,24 @@
     linear-gradient(160deg, #07070a 0%, #080c14 50%, #05070d 100%);
 }
 
+:host-context(.light-theme) {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(245, 158, 11, 0.18), transparent 35%),
+    radial-gradient(circle at 88% 22%, rgba(2, 132, 199, 0.14), transparent 30%),
+    linear-gradient(170deg, #f8fbff 0%, #f1f6ff 52%, #eef5ff 100%);
+}
+
 .portfolio {
   max-width: 1100px;
 }
 
 .section-shell {
-  background: linear-gradient(165deg, rgba(22, 28, 39, 0.78), rgba(10, 12, 18, 0.88));
+  background: linear-gradient(165deg, var(--panel-grad-start), var(--panel-grad-end));
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 1.8rem;
   backdrop-filter: blur(4px);
-  animation: rise 550ms ease both;
+  animation: rise theme.$section-rise-duration ease both;
 }
 
 .hero {
@@ -51,6 +51,10 @@
 .nav-link-custom:hover,
 .contact-links a:hover {
   color: var(--brand-2);
+}
+
+.theme-toggle {
+  color: var(--text);
 }
 
 .display-title {
@@ -122,7 +126,7 @@
   font-weight: 700;
   background: linear-gradient(120deg, var(--brand), var(--brand-2));
   box-shadow: 0 8px 22px rgba(255, 122, 24, 0.22);
-  transition: transform 220ms ease, box-shadow 220ms ease;
+  transition: transform 520ms ease, box-shadow 520ms ease;
 }
 
 .btn-outline-cta {
@@ -132,7 +136,7 @@
   padding: 0.72rem 1.2rem;
   font-weight: 700;
   background: rgba(255, 255, 255, 0.03);
-  transition: transform 220ms ease;
+  transition: transform 520ms ease;
 }
 
 .btn-cta:hover,
@@ -186,8 +190,7 @@
 }
 
 .profile-note {
-  position: absolute;
-  right: -0.75rem;
+  position: absolute; 
   bottom: -0.75rem;
   display: grid;
   gap: 0.15rem;
@@ -213,14 +216,8 @@
 }
 
 .note-subtitle {
-  color: var(--text);
+  color: #c8f4ff;
   font-size: 0.8rem;
-}
-
-.hero-metrics {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
 }
 
 .hero-proof .proof-item {
@@ -235,19 +232,19 @@
 
 .hero-proof .proof-item strong {
   font-size: 0.98rem;
-  color: #fff3cf;
+  color: var(--text);
 }
 
 .hero-proof .proof-item span {
   font-size: 0.77rem;
-  color: #c2c7d6;
+  color: var(--muted);
 }
 
 .hero-mini-card {
   max-width: 300px;
   border: 1px solid var(--line);
   border-radius: 0.8rem;
-  background: rgba(16, 19, 28, 0.88);
+  background: var(--card-grad-end);
   backdrop-filter: blur(4px);
   padding: 0.65rem 0.75rem;
 }
@@ -256,24 +253,15 @@
   margin: 0;
   font-size: 0.72rem;
   letter-spacing: 0.08em;
-  color: #a7dfff;
+  color: var(--accent);
   text-transform: uppercase;
 }
 
 .mini-text {
   margin: 0.35rem 0 0;
   font-size: 0.83rem;
-  color: #d8dbea;
+  color: var(--muted);
   line-height: 1.45;
-}
-
-.metric-pill {
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 999px;
-  padding: 0.3rem 0.65rem;
-  font-size: 0.8rem;
-  color: #d9dce8;
 }
 
 .section-title {
@@ -286,28 +274,11 @@
   text-align: center;
   width: 100%;
   padding: 0.65rem 0.8rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--chip-border);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.03);
-  color: #f7f0da;
-}
-
-.work-card {
-  background: var(--panel-soft);
-  border: 1px solid var(--line);
-  border-radius: 0.9rem;
-  padding: 1rem;
-}
-
-.work-card h3 {
-  margin: 0;
-  font-size: 1.05rem;
-}
-
-.work-card p {
-  margin: 0.5rem 0 0;
-  color: var(--muted);
-  font-size: 0.94rem;
+  background: var(--chip-bg);
+  color: var(--chip-text);
+  font-weight: 600;
 }
 
 .work-timeline {
@@ -364,12 +335,13 @@
 .work-duration {
   flex-shrink: 0;
   font-size: 0.78rem;
-  color: #f7f0da;
-  border: 1px solid rgba(255, 212, 40, 0.35);
-  background: rgba(255, 212, 40, 0.1);
+  color: var(--badge-text);
+  border: 1px solid var(--badge-border);
+  background: var(--badge-bg);
   border-radius: 999px;
   padding: 0.22rem 0.6rem;
   letter-spacing: 0.04em;
+  font-weight: 600;
 }
 
 .work-info {
@@ -386,7 +358,7 @@
 }
 
 .portfolio-card {
-  background: linear-gradient(160deg, rgba(22, 28, 39, 0.96), rgba(16, 19, 28, 0.96));
+  background: linear-gradient(160deg, var(--card-grad-start), var(--card-grad-end));
   border: 1px solid var(--line);
   border-radius: 1rem;
   padding: 1rem 1.05rem;
@@ -415,9 +387,9 @@
 
 .portfolio-chip {
   font-size: 0.76rem;
-  color: #f7f0da;
-  border: 1px solid rgba(255, 212, 40, 0.28);
-  background: rgba(255, 212, 40, 0.08);
+  color: var(--chip-text);
+  border: 1px solid var(--chip-border);
+  background: var(--chip-bg);
   border-radius: 999px;
   padding: 0.18rem 0.55rem;
 }
@@ -431,7 +403,7 @@
 .portfolio-actions a {
   color: var(--text);
   text-decoration: none;
-  border-bottom: 1px dashed rgba(243, 244, 248, 0.35);
+  border-bottom: 1px dashed var(--link-border);
   font-size: 0.88rem;
 }
 
@@ -446,7 +418,7 @@
 .contact-links a {
   color: var(--text);
   text-decoration: none;
-  border-bottom: 1px dashed rgba(243, 244, 248, 0.35);
+  border-bottom: 1px dashed var(--link-border);
 }
 
 @keyframes rise {
@@ -479,8 +451,7 @@
     margin-bottom: 0.5rem;
   }
 
-  .profile-note {
-    right: 0;
+  .profile-note { 
     bottom: -0.35rem;
   }
 

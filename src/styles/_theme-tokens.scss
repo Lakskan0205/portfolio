@@ -1,0 +1,52 @@
+$theme-transition-fast: 520ms ease;
+$theme-transition: 520ms cubic-bezier(0.4, 0, 0.2, 1);
+$section-rise-duration: 550ms;
+
+@mixin theme-root-vars() {
+  color-scheme: dark;
+  --app-bg: #07070a;
+  --bg: #07070a;
+  --panel-soft: #161c27;
+  --panel-grad-start: rgba(22, 28, 39, 0.78);
+  --panel-grad-end: rgba(10, 12, 18, 0.88);
+  --card-grad-start: rgba(22, 28, 39, 0.96);
+  --card-grad-end: rgba(16, 19, 28, 0.96);
+  --text: #f3f4f8;
+  --muted: #a6aab8;
+  --line: #2c3243;
+  --brand: #ff7a18;
+  --brand-2: #ffd428;
+  --accent: #44d1ff;
+  --chip-text: #f7f0da;
+  --chip-border: rgba(255, 212, 40, 0.28);
+  --chip-bg: rgba(255, 212, 40, 0.08);
+  --badge-text: #f7f0da;
+  --badge-border: rgba(255, 212, 40, 0.35);
+  --badge-bg: rgba(255, 212, 40, 0.1);
+  --link-border: rgba(243, 244, 248, 0.35);
+  --radius: 1.1rem;
+}
+
+@mixin theme-light-vars() {
+  color-scheme: light;
+  --app-bg: #f4f7fb;
+  --bg: #f4f7fb;
+  --panel-soft: #ffffff;
+  --panel-grad-start: rgba(255, 255, 255, 0.96);
+  --panel-grad-end: rgba(244, 247, 251, 0.96);
+  --card-grad-start: rgba(255, 255, 255, 0.98);
+  --card-grad-end: rgba(246, 250, 255, 0.98);
+  --text: #111827;
+  --muted: #4b5563;
+  --line: #d5deeb;
+  --brand: #ef6c00;
+  --brand-2: #f59e0b;
+  --accent: #0284c7;
+  --chip-text: #403a66;
+  --chip-border: rgba(2, 132, 199, 0.25);
+  --chip-bg: rgba(2, 132, 199, 0.08);
+  --badge-text: #9a3412;
+  --badge-border: rgba(245, 158, 11, 0.55);
+  --badge-bg: rgba(245, 158, 11, 0.16);
+  --link-border: rgba(17, 24, 39, 0.35);
+}

@@ -1,6 +1,6 @@
 <main class="portfolio container-xl py-4 py-lg-5">
   <header class="hero section-shell">
-    <nav class="navbar navbar-expand-lg navbar-dark p-0">
+    <nav class="navbar navbar-expand-lg p-0" [class.navbar-dark]="!isLightTheme" [class.navbar-light]="isLightTheme">
       <a class="navbar-brand brand" href="#home">Lakshmikanth R</a>
       <button
         class="navbar-toggler"
@@ -16,9 +16,16 @@
         <ul class="navbar-nav ms-auto gap-lg-3">
           <li class="nav-item"><a class="nav-link nav-link-custom" href="#about">About</a></li>
           <li class="nav-item"><a class="nav-link nav-link-custom" href="#skills">Skills</a></li>
-          <li class="nav-item"><a class="nav-link nav-link-custom" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="#work-experience">Experience</a></li>
+          <!-- <li class="nav-item"><a class="nav-link nav-link-custom d-none" href="#projects">Projects</a></li> -->
           <li class="nav-item"><a class="nav-link nav-link-custom" href="#contact">Contact</a></li>
         </ul>
+        <mat-slide-toggle
+          class="theme-toggle ms-lg-4 mt-3 mt-lg-0"
+          [checked]="isLightTheme"
+          (change)="onThemeChange($event)"
+          aria-label="Toggle light and dark mode"> 
+        </mat-slide-toggle>
       </div>
     </nav>
 
@@ -26,7 +33,7 @@
       <div class="hero-copy col-lg-7">
         <div class="hero-topline mb-3">
           <p class="eyebrow hero-kicker mb-0">Frontend Developer | UI/UX Engineer</p>
-          <span class="hero-status"><span class="status-dot"></span>Open for opportunities</span>
+          <span class="hero-status d-none"><span class="status-dot"></span>Open for opportunities</span>
         </div>
 
         <h1 class="display-title mb-3">
@@ -37,7 +44,7 @@
 
         <p class="lead mb-0">
           I'm <strong>Lakshmikanth R</strong>, a software developer focused on frontend
-          engineering, thoughtful UX, and reliable deployment workflows.
+          engineering, thoughtful UX, API wirings, and reliable deployment workflows.
         </p>
 
         <div class="cta-row d-flex flex-wrap gap-2 mt-4">
@@ -75,8 +82,8 @@
             <div class="profile-frame">
               <img src="/Lakshmikanth.jpeg" alt="Lakshmikanth R profile photo" />
             </div>
-            <div class="profile-note">
-              <span class="note-title">Open To Work</span>
+            <div class="mb-2 ms-2 profile-note">
+              <span class="note-title d-none">Open To Work</span>
               <span class="note-subtitle">Frontend | UI/UX | Angular</span>
             </div>
           </div>
@@ -153,7 +160,7 @@
     </ul>
   </section>
 
-  <section id="projects" class="section-shell mt-3">
+  <section id="projects" class="d-none section-shell mt-3">
     <p class="eyebrow mb-2">Portfolio</p>
     <div class="portfolio-grid mt-2">
       @for (project of portfolioProjects; track project.id) {

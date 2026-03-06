@@ -1,15 +1,52 @@
+@use './styles/theme-tokens' as theme;
+@import '@angular/material/prebuilt-themes/azure-blue.css';
+
 * {
   box-sizing: border-box;
+}
+
+:root {
+  @include theme.theme-root-vars();
+  --theme-transition-fast: #{theme.$theme-transition-fast};
+  --theme-transition: #{theme.$theme-transition};
+}
+
+:root.light-theme {
+  @include theme.theme-light-vars();
 }
 
 html,
 body {
   margin: 0;
   min-height: 100%;
-  background: #07070a;
+  background: var(--app-bg);
   font-family: "Work Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-weight: 400;
   line-height: 1.5;
+  transition: background-color var(--theme-transition);
+}
+
+main.portfolio,
+main.portfolio *,
+main.portfolio *::before,
+main.portfolio *::after {
+  transition:
+    color var(--theme-transition-fast),
+    background-color var(--theme-transition),
+    border-color var(--theme-transition),
+    box-shadow var(--theme-transition),
+    background var(--theme-transition);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  main.portfolio,
+  main.portfolio *,
+  main.portfolio *::before,
+  main.portfolio *::after {
+    transition: none !important;
+  }
 }
 
 h1,
