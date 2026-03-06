@@ -1,0 +1,191 @@
+<main class="portfolio container-xl py-4 py-lg-5">
+  <header class="hero section-shell">
+    <nav class="navbar navbar-expand-lg navbar-dark p-0">
+      <a class="navbar-brand brand" href="#home">Lakshmikanth R</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#primaryNav"
+        aria-controls="primaryNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="primaryNav" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto gap-lg-3">
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <section id="home" class="hero-content row g-4 align-items-center mt-1 mt-lg-3">
+      <div class="hero-copy col-lg-7">
+        <div class="hero-topline mb-3">
+          <p class="eyebrow hero-kicker mb-0">Frontend Developer | UI/UX Engineer</p>
+          <span class="hero-status"><span class="status-dot"></span>Open for opportunities</span>
+        </div>
+
+        <h1 class="display-title mb-3">
+          Crafting
+          <span class="hero-highlight">clean, scalable</span>
+          and conversion-focused digital experiences.
+        </h1>
+
+        <p class="lead mb-0">
+          I'm <strong>Lakshmikanth R</strong>, a software developer focused on frontend
+          engineering, thoughtful UX, and reliable deployment workflows.
+        </p>
+
+        <div class="cta-row d-flex flex-wrap gap-2 mt-4">
+          <a class="btn btn-cta" href="#contact">Let's Connect</a>
+          <a class="btn btn-outline-cta" href="/Lakshmikanth_R_Resume.pdf" target="_blank" rel="noopener noreferrer">
+            Download Resume
+          </a>
+        </div>
+
+        <div class="hero-proof row g-2 mt-4">
+          <div class="col-sm-4">
+            <div class="proof-item">
+              <strong>3+</strong>
+              <span>Years Experience</span>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="proof-item">
+              <strong>Angular</strong>
+              <span>v17 to v19</span>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="proof-item">
+              <strong>Node SSR</strong>
+              <span>Production Integration</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5 d-flex justify-content-center justify-content-lg-end">
+        <div class="profile-stage">
+          <div class="profile-wrap">
+            <div class="profile-frame">
+              <img src="/Lakshmikanth.jpeg" alt="Lakshmikanth R profile photo" />
+            </div>
+            <div class="profile-note">
+              <span class="note-title">Open To Work</span>
+              <span class="note-subtitle">Frontend | UI/UX | Angular</span>
+            </div>
+          </div>
+          <div class="hero-mini-card">
+            <p class="mini-label">Core Focus</p>
+            <p class="mini-text">Angular, TypeScript, SCSS, API Integrations, AWS QA Deployments</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <section id="about" class="section-shell mt-3">
+    <div class="row g-3 g-lg-4 align-items-start">
+      <div class="col-lg-6">
+        <p class="eyebrow mb-2">About</p>
+        <h2 class="section-title mb-0">Turning ideas into fast, scalable, and user-friendly web applications.
+</h2>
+      </div>
+      <div class="col-lg-6">
+        <p class="mb-0 text-muted-body">
+         I specialize in building modern frontends with Angular and TypeScript, while crafting intuitive UI/UX experiences using design tools like Figma. I focus on writing clean, maintainable code, optimizing performance, and collaborating with teams to deliver reliable production-ready applications.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="section-shell mt-3">
+    <p class="eyebrow mb-2">Core Skills</p>
+    <div class="row g-2 mt-1">
+      @for (skill of skills; track skill.id) {
+        <div class="col-6 col-md-4 col-lg-3">
+          <span class="skill-chip">{{ skill.name }}</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section id="tools" class="section-shell mt-3">
+    <p class="eyebrow mb-2">Tools</p>
+    <div class="row g-2 mt-1">
+      @for (tool of tools; track tool.id) {
+        <div class="col-6 col-md-4 col-lg-3">
+          <span class="skill-chip">{{ tool.name }}</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section id="work-experience" class="section-shell mt-3">
+    <p class="eyebrow mb-2">Work Experience</p>
+    <div class="work-timeline mt-2">
+      @for (work of workExperience; track work.id) {
+        <article class="work-entry">
+          <div class="work-dot" aria-hidden="true"></div>
+          <div class="work-panel">
+            <div class="work-head">
+              <h3 class="work-company">{{ work.companyName }}</h3>
+              <span class="work-duration">{{ work.experience }}</span>
+            </div>
+            <p class="work-info">{{ work.info }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section id="key-strengths" class="section-shell mt-3">
+    <p class="eyebrow mb-2">Key Strengths</p>
+    <ul class="mb-0 ps-3">
+      @for (strength of keyStrengths; track strength) {
+        <li class="mb-2">{{ strength }}</li>
+      }
+    </ul>
+  </section>
+
+  <section id="projects" class="section-shell mt-3">
+    <p class="eyebrow mb-2">Portfolio</p>
+    <div class="portfolio-grid mt-2">
+      @for (project of portfolioProjects; track project.id) {
+        <article class="portfolio-card">
+          <div class="portfolio-head">
+            <h3 class="portfolio-title">{{ project.title }}</h3>
+          </div>
+          <p class="portfolio-summary">{{ project.summary }}</p>
+          <p class="portfolio-impact"><strong>Impact:</strong> {{ project.impact }}</p>
+
+          <div class="portfolio-stack">
+            @for (tech of project.stack; track tech) {
+              <span class="portfolio-chip">{{ tech }}</span>
+            }
+          </div>
+
+          <div class="portfolio-actions">
+            <a [href]="project.liveUrl" target="_blank" rel="noopener noreferrer">Live Demo</a>
+            <a [href]="project.codeUrl" target="_blank" rel="noopener noreferrer">Source</a>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section id="contact" class="section-shell contact mt-3">
+    <p class="eyebrow mb-2">Contact</p>
+    <span class="section-title fs-5">Available for internships, freelance projects, and full-time opportunities.</span>
+    <div class="contact-links d-flex flex-wrap gap-3 mt-3">
+      <a href="mailto:lakshmikanthlk1211@gmail.com">lakshmikanthlk1211gmail.com</a>
+      <a href="https://github.com/Lakskanth" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/lakshmikanth-r-4829801a0/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </section>
+</main>
