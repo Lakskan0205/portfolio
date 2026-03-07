@@ -1,6 +1,10 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
-import { MatSlideToggleChange, MatSlideToggleModule } from '@angular/material/slide-toggle';
+import {
+  MatSlideToggleChange,
+  MatSlideToggleModule,
+} from '@angular/material/slide-toggle';
+import { ConstantImage } from '../../shared/enum/imge-constant';
 
 type SkillCategory = 'Frontend' | 'Backend' | 'Database' | 'DevOps';
 
@@ -37,14 +41,15 @@ interface PortfolioProject {
   standalone: true,
   imports: [MatSlideToggleModule],
   templateUrl: './landing.component.html',
-  styleUrl: './landing.component.scss'
+  styleUrl: './landing.component.scss',
 })
 export class LandingComponent implements OnInit {
   isLightTheme = false;
+  readonly ConstantImage = ConstantImage;
 
   constructor(
     @Inject(DOCUMENT) private readonly document: Document,
-    @Inject(PLATFORM_ID) private readonly platformId: object
+    @Inject(PLATFORM_ID) private readonly platformId: object,
   ) {}
 
   ngOnInit(): void {
@@ -82,7 +87,7 @@ export class LandingComponent implements OnInit {
     { id: 7, name: 'Ejs', category: 'Frontend' },
     { id: 8, name: 'SCSS', category: 'Frontend' },
     { id: 9, name: 'React', category: 'Frontend' },
-    { id: 10, name: 'Node.js', category: 'Backend' }
+    { id: 10, name: 'Node.js', category: 'Backend' },
   ];
 
   readonly tools: Tool[] = [
@@ -92,7 +97,7 @@ export class LandingComponent implements OnInit {
     { id: 4, name: 'Sublime Merge' },
     { id: 5, name: 'Docker' },
     { id: 6, name: 'CodeGPT' },
-    { id: 7, name: 'Claude' }
+    { id: 7, name: 'Claude' },
   ];
 
   readonly workExperience: WorkExperience[] = [
@@ -100,14 +105,14 @@ export class LandingComponent implements OnInit {
       id: 1,
       companyName: 'Rapl Technologies',
       experience: 'Jan 2023 - Present',
-      info: 'Working as a Frontend Developer building enterprise Angular (17-19) applications. Implemented API integrations, business logic, and responsive UI using TypeScript, SCSS, and Bootstrap. Integrated Angular apps with Node.js SSR (EJS) systems and deployed builds to AWS QA environments while collaborating closely with backend teams.'
+      info: 'Working as a Frontend Developer building enterprise Angular (17-19) applications. Implemented API integrations, business logic, and responsive UI using TypeScript, SCSS, and Bootstrap. Integrated Angular apps with Node.js SSR (EJS) systems and deployed builds to AWS QA environments while collaborating closely with backend teams.',
     },
     {
       id: 2,
       companyName: 'Fetchto',
       experience: 'Oct 2022 - Jan 2023',
-      info: 'Worked as a UI Designer designing intuitive user interfaces and navigation flows using Figma. Focused on improving user experience, simplifying complex workflows, and creating design systems and style guides for consistent product design.'
-    }
+      info: 'Worked as a UI Designer designing intuitive user interfaces and navigation flows using Figma. Focused on improving user experience, simplifying complex workflows, and creating design systems and style guides for consistent product design.',
+    },
   ];
 
   readonly keyStrengths: string[] = [
@@ -115,36 +120,42 @@ export class LandingComponent implements OnInit {
     'Strong in Angular (17-19), TypeScript, HTML, CSS, SCSS',
     'Experience with Node.js, ejs SSR + Angular integration',
     'UI/UX Designer using Figma(With AI) / Adobe XD',
-    'QA deployment with help of AWS deployments'
+    'QA deployment with help of AWS deployments',
   ];
 
   readonly portfolioProjects: PortfolioProject[] = [
     {
       id: 1,
       title: 'Enterprise Dashboard Platform',
-      summary: 'Developed modular Angular interfaces with reusable components, route guards, and API-driven widgets.',
-      impact: 'Improved release speed by standardizing UI patterns and reducing duplicate implementation effort.',
+      summary:
+        'Developed modular Angular interfaces with reusable components, route guards, and API-driven widgets.',
+      impact:
+        'Improved release speed by standardizing UI patterns and reducing duplicate implementation effort.',
       stack: ['Angular 19', 'TypeScript', 'SCSS', 'REST APIs'],
       liveUrl: '#',
-      codeUrl: '#'
+      codeUrl: '#',
     },
     {
       id: 2,
       title: 'SSR Integrated Web Module',
-      summary: 'Integrated Angular pages into Node.js SSR (EJS) environment with optimized rendering and data flow.',
-      impact: 'Improved initial load behavior and enabled migration to a modern frontend architecture.',
+      summary:
+        'Integrated Angular pages into Node.js SSR (EJS) environment with optimized rendering and data flow.',
+      impact:
+        'Improved initial load behavior and enabled migration to a modern frontend architecture.',
       stack: ['Angular', 'Node.js', 'EJS', 'Bootstrap'],
       liveUrl: '#',
-      codeUrl: '#'
+      codeUrl: '#',
     },
     {
       id: 3,
       title: 'Portfolio Landing Experience',
-      summary: 'Designed and developed a responsive portfolio with section-based architecture and reusable data models.',
-      impact: 'Created a clear professional showcase with maintainable content updates via TypeScript arrays.',
+      summary:
+        'Designed and developed a responsive portfolio with section-based architecture and reusable data models.',
+      impact:
+        'Created a clear professional showcase with maintainable content updates via TypeScript arrays.',
       stack: ['Angular', 'SCSS', 'Bootstrap 5.3'],
       liveUrl: '#',
-      codeUrl: '#'
-    }
+      codeUrl: '#',
+    },
   ];
 }
