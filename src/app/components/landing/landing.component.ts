@@ -5,6 +5,7 @@ import {
   MatSlideToggleModule,
 } from '@angular/material/slide-toggle';
 import { ConstantImage } from '../../shared/enum/imge-constant';
+import { SnakbardService } from '../../shared/service/snakbard.service';
 
 type SkillCategory = 'Frontend' | 'Backend' | 'Database' | 'DevOps';
 
@@ -46,36 +47,13 @@ interface PortfolioProject {
 export class LandingComponent implements OnInit {
   isLightTheme = false;
   readonly ConstantImage = ConstantImage;
+  currentUser: any = {};
 
   constructor(
     @Inject(DOCUMENT) private readonly document: Document,
     @Inject(PLATFORM_ID) private readonly platformId: object,
+    private readonly snakbardService: SnakbardService,
   ) {}
-
-  ngOnInit(): void {
-    if (!isPlatformBrowser(this.platformId)) {
-      return;
-    }
-
-    const savedTheme = localStorage.getItem('theme');
-    this.isLightTheme = savedTheme === 'light';
-    this.applyTheme(this.isLightTheme);
-  }
-
-  onThemeChange(event: MatSlideToggleChange): void {
-    this.isLightTheme = event.checked;
-    this.applyTheme(this.isLightTheme);
-
-    if (isPlatformBrowser(this.platformId)) {
-      localStorage.setItem('theme', this.isLightTheme ? 'light' : 'dark');
-    }
-  }
-
-  private applyTheme(isLight: boolean): void {
-    const rootElement = this.document.documentElement;
-    rootElement.classList.toggle('light-theme', isLight);
-    rootElement.classList.toggle('dark-theme', !isLight);
-  }
 
   readonly skills: Skill[] = [
     { id: 1, name: 'Angular 19', category: 'Frontend' },
@@ -158,4 +136,49 @@ export class LandingComponent implements OnInit {
       codeUrl: '#',
     },
   ];
+
+  ngOnInit(): void {
+    this.currentUser = {
+      name: 'Lakshmikanth Rajamani',
+      initalName: 'Lakshmikanth R',
+      mail: 'lakshmikanthlk1211@gmail.com',
+      mobile: '+91 9095173256',
+    };
+
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
+    const savedTheme = localStorage.getItem('theme');
+    this.isLightTheme = savedTheme === 'light';
+    this.applyTheme(this.isLightTheme);
+  }
+
+  onThemeChange(event: MatSlideToggleChange): void {
+    this.isLightTheme = event.checked;
+    this.applyTheme(this.isLightTheme);
+
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.setItem('theme', this.isLightTheme ? 'light' : 'dark');
+    }
+  }
+
+  applyTheme(isLight: boolean): void {
+    const rootElement = this.document.documentElement;
+    rootElement.classList.toggle('light-theme', isLight);
+    rootElement.classList.toggle('dark-theme', !isLight);
+  }
+
+  copyToClipboard(text: string | undefined) {
+    if (!text) return;
+
+    navigator.clipboard
+      .writeText(text)
+      .then(() => {
+        this.snakbardService.showCopiedMessage(text);
+      })
+      .catch((err) => {
+        console.error('Failed to copy: ', err);
+      });
+  }
 }
