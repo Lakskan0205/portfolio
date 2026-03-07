@@ -54,7 +54,7 @@
       <div class="hero-copy col-lg-7">
         <div class="hero-topline mb-3">
           <p class="eyebrow hero-kicker mb-0">
-            Frontend Developer | UI/UX Engineer
+            Frontend Developer | UI designer
           </p>
           <span class="hero-status d-none"
             ><span class="status-dot"></span>Open for opportunities</span
@@ -154,23 +154,31 @@
   </section>
 
   <section id="skills" class="section-shell mt-3">
-    <p class="eyebrow mb-2">Core Skills</p>
-    <div class="row g-2 mt-1">
-      @for (skill of skills; track skill.id) {
-        <div class="col-6 col-md-4 col-lg-3">
-          <span class="skill-chip">{{ skill.name }}</span>
-        </div>
+    <div class="section-head">
+      <p class="eyebrow mb-1">Core Skills</p>
+      <p class="section-subhead mb-0">What I build with</p>
+    </div>
+    <div class="skill-grid mt-3">
+      @for (skill of skills; track skill.id; let i = $index) {
+        <article class="tech-tile tech-tile--skill" [style.--tile-index]="i">
+          <div class="tech-tile__line" aria-hidden="true"></div>
+          <h3 class="tech-tile__title">{{ skill.name }}</h3>
+        </article>
       }
     </div>
   </section>
 
   <section id="tools" class="section-shell mt-3">
-    <p class="eyebrow mb-2">Tools</p>
-    <div class="row g-2 mt-1">
-      @for (tool of tools; track tool.id) {
-        <div class="col-6 col-md-4 col-lg-3">
-          <span class="skill-chip">{{ tool.name }}</span>
-        </div>
+    <div class="section-head">
+      <p class="eyebrow mb-1">Tools</p>
+      <p class="section-subhead mb-0">Daily workflow stack</p>
+    </div>
+    <div class="tool-grid mt-3">
+      @for (tool of tools; track tool.id; let i = $index) {
+        <article class="tech-tile tech-tile--tool" [style.--tile-index]="i">
+          <div class="tech-tile__line" aria-hidden="true"></div>
+          <h3 class="tech-tile__title">{{ tool.name }}</h3>
+        </article>
       }
     </div>
   </section>
