@@ -1,5 +1,5 @@
-@use './styles/theme-tokens' as theme;
-@import '@angular/material/prebuilt-themes/azure-blue.css';
+@use "./styles/theme-tokens" as theme;
+@import "@angular/material/prebuilt-themes/azure-blue.css";
 
 * {
   box-sizing: border-box;
@@ -58,4 +58,8 @@ h6 {
   font-family: "Work Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-weight: 700;
   letter-spacing: -0.01em;
+}
+
+.cursor-pointer {
+  cursor: pointer !important;
 }
