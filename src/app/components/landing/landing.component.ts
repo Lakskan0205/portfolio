@@ -7,7 +7,7 @@ import {
 import { ConstantImage } from '../../shared/enum/imge-constant';
 import { SnakbardService } from '../../shared/service/snakbard.service';
 
-type SkillCategory = 'Frontend' | 'Backend' | 'Database' | 'DevOps';
+type SkillCategory = 'Frontend' | 'Backend' | 'Database' | 'DevOps' | 'Deploy';
 
 interface Skill {
   id: number;
@@ -66,6 +66,7 @@ export class LandingComponent implements OnInit {
     { id: 8, name: 'SCSS', category: 'Frontend' },
     { id: 9, name: 'React', category: 'Frontend' },
     { id: 10, name: 'Node.js', category: 'Backend' },
+    { id: 11, name: 'AWS deploy', category: 'Deploy' },
   ];
 
   readonly tools: Tool[] = [
@@ -76,6 +77,7 @@ export class LandingComponent implements OnInit {
     { id: 5, name: 'Docker' },
     { id: 6, name: 'CodeGPT' },
     { id: 7, name: 'Claude' },
+    { id: 7, name: 'AWS' },
   ];
 
   readonly workExperience: WorkExperience[] = [
